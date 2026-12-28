@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - 2K Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', -apple-system, sans-serif; color: #1a1a2e; background: #f8fafc; line-height: 1.6; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .auth-wrap { display: flex; max-width: 880px; width: 100%; margin: 24px; border-radius: 24px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.08); overflow: hidden; animation: fadeUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+    @keyframes fadeUp { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
+    .auth-left { flex: 1; padding: 48px 40px; display: flex; flex-direction: column; }
+    .auth-right { flex: 1; background: linear-gradient(135deg, #0f1d3e, #142c8e); color: #fff; padding: 48px 40px; display: flex; flex-direction: column; justify-content: center; }
+    .auth-right h2 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+    .auth-right p { font-size: 15px; opacity: 0.8; line-height: 1.8; margin-bottom: 24px; }
+    .auth-right .feature { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 14px; opacity: 0.85; }
+    .auth-right .feature i { width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+    .logo { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 800; color: #142c8e; margin-bottom: 32px; }
+    .logo i { font-size: 22px; background: linear-gradient(135deg, #142c8e, #2563eb); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .auth-left h1 { font-size: 26px; font-weight: 700; color: #0f1d3e; margin-bottom: 6px; }
+    .auth-left .sub { font-size: 14px; color: #64748b; margin-bottom: 28px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+    .form-group input { width: 100%; padding: 12px 14px; border: 1.5px solid #e2e8f0; border-radius: 10px; font-size: 14px; font-family: inherit; color: #1a1a2e; background: #fff; transition: border-color 0.2s; outline: none; }
+    .form-group input:focus { border-color: #142c8e; box-shadow: 0 0 0 3px rgba(20,44,142,0.08); }
+    .form-group input::placeholder { color: #94a3b8; }
+    .btn-submit { width: 100%; padding: 13px; border: none; border-radius: 10px; background: #142c8e; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-submit:hover { background: #1e40af; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(20,44,142,0.25); }
+    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .auth-footer { text-align: center; margin-top: 20px; font-size: 13px; color: #64748b; }
+    .auth-footer a { color: #142c8e; font-weight: 600; text-decoration: none; }
+    .auth-footer a:hover { text-decoration: underline; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #64748b; text-decoration: none; margin-bottom: 24px; }
+    .back-link:hover { color: #142c8e; }
+    .form-error { display: none; color: #ef4444; font-size: 12px; margin-top: 4px; align-items: center; gap: 4px; }
+    .form-error.show { display: flex; }
+    .form-group input.error { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.08); }
+    .success-msg { display: none; align-items: center; gap: 10px; padding: 14px 18px; background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2); border-radius: 10px; color: #059669; font-size: 14px; font-weight: 500; margin-top: 16px; }
+    .success-msg i { font-size: 18px; }
+    .forgot-link { text-align: right; margin-top: -14px; margin-bottom: 18px; }
+    .forgot-link a { font-size: 12px; color: #142c8e; text-decoration: none; font-weight: 500; }
+    .forgot-link a:hover { text-decoration: underline; }
+    @media (max-width: 700px) {
+      .auth-wrap { flex-direction: column-reverse; }
+      .auth-right { padding: 32px 28px; }
+      .auth-left { padding: 32px 28px; }
+      .auth-right h2 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
+      <div class="logo"><img src="images/logo.png" alt="" style="height:38px;width:38px;border-radius:50%;object-fit:cover"> 2K Solutions</div>
+      <h1>Welcome Back</h1>
+      <p class="sub">Sign in to track your learning progress and continue your journey.</p>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" required>
+          <div class="form-error" id="email-error"><i class="fas fa-exclamation-circle"></i> Please enter a valid email</div>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required>
+          <div class="form-error" id="password-error"><i class="fas fa-exclamation-circle"></i> Password is required</div>
+        </div>
+        <div class="forgot-link">
+          <a href="#">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn-submit" id="submit-btn">Sign In <i class="fas fa-arrow-right"></i></button>
+        <div class="success-msg" id="success-msg" style="flex-direction:column;align-items:flex-start;gap:6px;"><div style="display:flex;align-items:center;gap:8px;width:100%;"><i class="fas fa-check-circle"></i> <span>Sign in successful!</span></div><div id="user-id-display" style="font-size:13px;font-weight:400;color:#047857;margin-top:4px;"></div></div>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="signin.html">Create Account</a>
+      </div>
+      <div style="text-align:center;margin-top:14px;font-size:12px;color:#94a3b8;">
+        By signing in, you agree to our <a href="terms.html" style="color:#142c8e;font-weight:500;">Terms</a> & <a href="privacy.html" style="color:#142c8e;font-weight:500;">Privacy Policy</a>
+      </div>
+    </div>
+
+    <div class="auth-right">
+      <h2>Track Your Progress</h2>
+      <p>Your personalized dashboard keeps you updated on courses, projects, and placement readiness.</p>
+      <div class="feature"><i class="fas fa-id-card"></i> Your unique Student ID for easy tracking</div>
+      <div class="feature"><i class="fas fa-chart-line"></i> Real-time progress on enrolled courses</div>
+      <div class="feature"><i class="fas fa-tasks"></i> Project submissions & feedback timeline</div>
+      <div class="feature"><i class="fas fa-briefcase"></i> Placement status & interview schedules</div>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script>
+    const form = document.getElementById('login-form');
+    form.querySelectorAll('input').forEach(el => {
+      el.addEventListener('blur', () => { if (el.value.trim()) el.classList.remove('error'); });
+    });
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      let valid = true;
+      this.querySelectorAll('input').forEach(el => {
+        el.classList.remove('error');
+        if (el.hasAttribute('required') && !el.value.trim()) { el.classList.add('error'); valid = false; }
+        if (el.type === 'email' && el.value.trim() && !el.value.includes('@')) { el.classList.add('error'); valid = false; }
+      });
+      if (!valid) return;
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.innerHTML = 'Signing In <i class="fas fa-spinner fa-spin"></i>';
+      try {
+        const res = await AuthAPI.login({
+          email: document.getElementById('email').value,
+          password: document.getElementById('password').value,
+        });
+        setToken(res.data.access_token);
+        btn.style.display = 'none';
+        document.getElementById('success-msg').style.display = 'flex';
+        document.getElementById('user-id-display').textContent = 'Your Student ID: ' + res.data.user.id + ' — Use this ID to track your progress.';
+        form.querySelectorAll('input').forEach(el => el.disabled = true);
+      } catch (err) {
+        alert('Login failed: ' + err.message);
+        btn.disabled = false;
+        btn.innerHTML = 'Sign In <i class="fas fa-arrow-right"></i>';
+      }
+    });
+  </script>
+</body>
+</html>
